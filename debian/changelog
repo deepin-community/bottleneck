@@ -1,3 +1,18 @@
+bottleneck (1.4.2+ds1-2deepin1) unstable; urgency=medium
+
+  * Add libgfortran5 to Build-Depends to fix FTBFS on sw64
+    - Importing numpy during build_ext fails on sw64 with:
+      "/lib/sw_64-linux-gnu/libgfortran.so.5.0.0: cannot open shared
+      object file: No such file or directory"
+    - numpy's _multiarray_umath.so needs libopenblas.so.0, and the sw64
+      libopenblas-base (0.3.5+ds-3+dde) has an absolute-path NEEDED on
+      libgfortran.so.5.0.0 without declaring libgfortran5 in its Depends,
+      so the runtime library is absent from the build chroot
+    - Pull libgfortran5 in explicitly so setup.py can import numpy;
+      unblocks the unstable-sw64 autobuilder
+
+ -- lichenggang <lichenggang@uniontech.com>  Mon, 07 Dec 2026 22:24:12 +0800
+
 bottleneck (1.4.2+ds1-2) unstable; urgency=medium
 
   * Team upload.
